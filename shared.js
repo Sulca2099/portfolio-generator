@@ -356,7 +356,7 @@ function wireKeyTermBank(opts){
       if(data.slice(one-1,two+2).trim()!=data.slice(one-1,two+2) || (special.test(data.slice(one,one+1) && special.test(data.slice(two,two+1))))){
         data=data.slice(0,one)+"*"+data.slice(one,two+1)+"*"+data.slice(two+1,data.length);
       }
-      dataparseing=data.slice(two+1,dataparseing.length);
+      dataparseing=data.slice(two+1,data.length);
     }
     return data;
   }
