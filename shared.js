@@ -349,10 +349,11 @@ function wireKeyTermBank(opts){
   function findandreplace(data,target){//the text data it will use, the usage array for the locations of all the keyterms and the target replacement
     let dataparseing=data.toLowerCase();//make sure target is prenormalized, data, no one cares
     target=target.toLowerCase();
+    const special =/^[^a-zA-Z0-9\s]+$/;//could be repeditive, change if needed
     while(dataparseing.indexOf(target)!=-1){
       let one = (data.length-dataparseing.length)+dataparseing.indexOf(target);
       let two = one+target.length-1;
-      if(data.slice(one-1,two+2).trim()!=data.slice(one-1,two+2)){
+      if(data.slice(one-1,two+2).trim()!=data.slice(one-1,two+2) || (special.test(data.slice(one,one+1) && special.test(data.slice(two,two+1))))){
         data=data.slice(0,one)+"*"+data.slice(one,two+1)+"*"+data.slice(two+1,data.length);
       }
       dataparseing=dataparseing.slice(two+1,dataparseing.length);
