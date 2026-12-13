@@ -351,8 +351,10 @@ function wireKeyTermBank(opts){
     target=target.toLowerCase();
     while(dataparseing.indexOf(target)!=-1){
       let one = (data.length-dataparseing.length)+dataparseing.indexOf(target);
-      let two = one+target.length;
-      data=data.slice(0,one)+"*"+data.slice(one,two+1)+"*"+data.slice(two+1,data.length);
+      let two = one+target.length-1;
+      if(data.slice(one-1,two+2).trim()!=data.slice(one-1,two+2)){
+        data=data.slice(0,one)+"*"+data.slice(one,two+1)+"*"+data.slice(two+1,data.length);
+      }
       dataparseing=dataparseing.slice(two+1,dataparseing.length);
     }
     return data;
