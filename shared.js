@@ -349,13 +349,11 @@ function wireKeyTermBank(opts){
   function findandreplace(data,target){//the text data it will use, the usage array for the locations of all the keyterms and the target replacement
     let dataparseing=data.toLowerCase();//make sure target is prenormalized, data, no one cares
     target=target.toLowerCase();
-    //let shift=0;
     while(dataparseing.indexOf(target)!=-1){
       let one = (data.length-dataparseing.length)+dataparseing.indexOf(target);
       let two = one+target.length;
       data=data.slice(0,one)+"*"+data.slice(one,two+1)+"*"+data.slice(two+1,data.length);
-      //shift+=2;
-      dataparseing=dataparseing.slice(two+1,dataparseing.length-1);
+      dataparseing=dataparseing.slice(two+1,dataparseing.length);
     }
     return data;
   }
@@ -397,7 +395,7 @@ function wireKeyTermBank(opts){
             ktInsert(ta,ktVariants(list.terms[+b.dataset.i])[0]);
           }
           else{
-            opts.boxes().forEach(t=>{t.value = findandreplace(t.value, list.terms[+b.dataset.i])t.dispatchEvent(new Event("input",{bubbles:true}))});
+            opts.boxes().forEach(t=>{t.value = findandreplace(t.value, list.terms[+b.dataset.i]);t.dispatchEvent(new Event("input",{bubbles:true}))});
             
             
           }
