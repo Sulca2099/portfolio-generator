@@ -397,7 +397,7 @@ function wireKeyTermBank(opts){
             ktInsert(ta,ktVariants(list.terms[+b.dataset.i])[0]);
           }
           else{
-            opts.boxes().forEach(t=>{findandreplace(t.value, list.terms[+b.dataset.i]);t.dispatchEvent(new Event("input",{bubbles:true}))});
+            opts.boxes().forEach(t=>{t.value = findandreplace(t.value, list.terms[+b.dataset.i])t.dispatchEvent(new Event("input",{bubbles:true}))});
             
             
           }
