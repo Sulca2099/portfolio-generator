@@ -353,7 +353,7 @@ function wireKeyTermBank(opts){
     while(dataparseing.indexOf(target)!=-1){
       let one = (data.length-dataparseing.length)+dataparseing.indexOf(target);
       let two = one+target.length-1;
-      if(!(data.slice(one-1,one)=="*" && data.slice(two+1,two+2)=="*")&&((data.slice(one-1,one)==" " && data.slice(two+1,two+2)==" ") || ((!special.test(data.slice(one-1,one)) || one===0 || data.slice(one-1,one)==" ") && (!special.test(data.slice(two+1,two+2)) || two===(data.length-1) ||data.slice(two+1,two+2)==" ")))){
+      if(!(data.slice(one-1,one)=="*" && data.slice(two+1,two+2)=="*")&&((data.slice(one-1,one)==" " && data.slice(two+1,two+2)==" ") || ((!special.test(data.slice(one-1,one)) || one===0 || data.slice(one-1,one)==" ") && (!special.test(data.slice(two+1,two+2)) || two===(data.length-1) ||(data.slice(two+1,two+2)==" "|| (data.slice(two+1,two+2)==" " &&(two+2==data.length||data.slice(two+1,two+2)==" "))))))){
         data=data.slice(0,one)+"*"+data.slice(one,two+1)+"*"+data.slice(two+1,data.length);
       }
       dataparseing=data.slice(two+1,data.length);
